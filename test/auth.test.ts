@@ -1,19 +1,24 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { Login, marker } from "../src/auth.js";
 import { childEnvironment } from "../src/runtime.js";
 
 test("child environment excludes external credentials and execution overrides", () => {
   const keys = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "NODE_OPTIONS", "CLAUDE_CODE_USE_BEDROCK", "ANTHROPIC_BASE_URL"];
   const previous = keys.map(key => process.env[key]);
+  const directory = mkdtempSync(join(tmpdir(), "open-claude-env-"));
   try {
     for (const key of keys) process.env[key] = "DO-NOT-INHERIT";
-    const env = childEnvironment();
+    const env = childEnvironment(join(directory, "config"));
     for (const key of keys) assert.equal(env[key], undefined, key);
     assert.equal(env.CLAUDE_CODE_SAFE_MODE, "1");
   } finally {
     keys.forEach((key, i) => { if (previous[i] === undefined) delete process.env[key]; else process.env[key] = previous[i]; });
+    rmSync(directory, { recursive: true, force: true });
   }
 });
 
