@@ -30,7 +30,7 @@ async function files(root, directory = "dist") {
 
 export async function deploy(root) {
   const pkg = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
-  const entries = ["package.json", "package-lock.json", "server.ts", "README.md", "CHANGELOG.md", ...await files(root), ...await files(root, "docs")];
+  const entries = ["package.json", "package-lock.json", "README.md", "CHANGELOG.md", ...await files(root), ...await files(root, "docs")];
   const hash = createHash("sha256").update(`${process.platform}-${process.arch}`);
   for (const file of entries) hash.update(file).update(await readFile(join(root, file)));
   const fingerprint = hash.digest("hex");

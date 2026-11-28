@@ -20,7 +20,7 @@ const run = (script, args = []) => {
 };
 try {
   await mkdir(source);
-  for (const path of ["dist", "docs", "scripts", "server.ts", "README.md", "CHANGELOG.md", "package.json", "package-lock.json"]) await cp(join(root, path), join(source, path), { recursive: true });
+  for (const path of ["dist", "docs", "scripts", "README.md", "CHANGELOG.md", "package.json", "package-lock.json"]) await cp(join(root, path), join(source, path), { recursive: true });
   // Development-only script dependencies; deployed snapshots install their OWN
   // production modules and must not resolve through this symlink.
   await symlink(join(root, "node_modules"), join(source, "node_modules"), "dir");

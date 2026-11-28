@@ -52,9 +52,8 @@ export async function runLiveSuite({ api, directory, models, mcpMarker }) {
     const started = Date.now();
     try {
       const evidence = await run();
-      const status = evidence?.knownHostIssue ? "known-host-issue" : "pass";
-      results.push({ name, status, durationMs: Date.now() - started, evidence });
-      console.log(`${status === "pass" ? "PASS" : "KNOWN HOST ISSUE"}: ${name}`);
+      results.push({ name, status: "pass", durationMs: Date.now() - started, evidence });
+      console.log(`PASS: ${name}`);
     } catch (error) {
       results.push({ name, status: "fail", durationMs: Date.now() - started, error: error.message });
       console.log(`FAIL: ${name}: ${error.message}`);
@@ -134,10 +133,7 @@ export async function runLiveSuite({ api, directory, models, mcpMarker }) {
     await request(`/api/session/${id}/permission/${pending[0].id}/reply`, "POST", { decision: "reject", message: "Do not run any command or try another tool. Reply exactly PERMISSION_REJECTED." });
     const list = await wait(id, before);
     assert.ok(!tools(list).some(tool => tool.name === "shell" && tool.state.status === "completed"), "Rejected command executed");
-    if (!text(list).includes("PERMISSION_REJECTED")) {
-      assert.ok(tools(list).some(tool => tool.name === "shell" && tool.state.error?.type === "tool.execution" && tool.state.error.message.startsWith("Unable to execute command")), "Unexpected permission feedback failure");
-      return { pendingPermission: true, commandNotExecuted: true, feedbackFollowed: false, knownHostIssue: "OpenCode's shell tool wraps rejection feedback in a generic execution error" };
-    }
+    assert.ok(text(list).includes("PERMISSION_REJECTED"), "The model did not follow the rejection feedback");
     return { pendingPermission: true, commandNotExecuted: true, feedbackFollowed: true };
   });
 
@@ -186,7 +182,7 @@ export async function runLiveSuite({ api, directory, models, mcpMarker }) {
   await mkdir(output, { recursive: true });
   const report = `live-suite${filter ? "-focused" : ""}.json`;
   await writeFile(join(output, report), JSON.stringify({ date: new Date().toISOString(), model: selected.id, results }, null, 2) + "\n");
-  console.log(`Live suite: ${results.filter(result => result.status === "pass").length} passed, ${results.filter(result => result.status === "known-host-issue").length} known host issues, ${results.filter(result => result.status === "fail").length} failed. Report: test-results/${report}`);
+  console.log(`Live suite: ${results.filter(result => result.status === "pass").length} passed, ${results.filter(result => result.status === "fail").length} failed. Report: test-results/${report}`);
   assert.ok(results.length > 0, "No live tests matched the case filter");
   assert.ok(results.every(result => result.status !== "fail"), "Live acceptance suite has unexpected failures");
 }

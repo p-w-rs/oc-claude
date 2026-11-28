@@ -1,19 +1,23 @@
 {
   "name": "opencode-open-claude",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
   "description": "Native Anthropic protocol backed by a bundled Claude Code transport for OpenCode V2",
-  "repository": { "type": "git", "url": "https://github.com/p-w-rs/oc-claude.git" },
-  "bugs": { "url": "https://github.com/p-w-rs/oc-claude/issues" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/p-w-rs/oc-claude.git"
+  },
+  "bugs": {
+    "url": "https://github.com/p-w-rs/oc-claude/issues"
+  },
   "homepage": "https://github.com/p-w-rs/oc-claude#readme",
   "exports": {
     ".": "./dist/plugin.js"
   },
   "files": [
     "dist",
-    "server.ts",
     "docs",
     "CHANGELOG.md",
     "npm-shrinkwrap.json",
@@ -32,7 +36,7 @@
     "jsonc-parser": "3.3.1"
   },
   "devDependencies": {
-    "@opencode/plugin": "2.0.26",
+    "@opencode/plugin": "2.4.2",
     "@types/node": "^24.0.0",
     "tsx": "^4.20.0",
     "typescript": "~5.9.3"

@@ -1,5 +1,13 @@
 # Changes
 
+## 1.0.1 — current OpenCode only
+
+- Requires the current OpenCode V2 (2.4.2 or newer); on older releases installation stops before changing any configuration. Older OpenCode releases are no longer supported.
+- Removed the root `server.ts` entry for early V2 hosts; OpenCode loads the plugin through `package.json` exports.
+- Built against `@opencode/plugin` 2.4.2; the plugin's runtime code is unchanged.
+- The live suite no longer tolerates the permission-feedback issue of older OpenCode releases: on 2.4.2 the model receives the rejection feedback, and every case must pass.
+- Release gates re-run on macOS arm64 with OpenCode 2.4.2: offline release check and live suite (9 passed, 0 failed). CI runs the offline gate on Linux x64 and macOS 15 with OpenCode 2.4.2.
+
 ## 1.0.0 — release
 
 - Same code as 0.2.0-rc.2 plus the provider display name and a safer uninstall for one-line plugin arrays.

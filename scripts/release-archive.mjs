@@ -15,7 +15,7 @@ const directory = await mkdtemp(join(tmpdir(), "open-claude-release-"));
 try {
   const staging = join(directory, name);
   await mkdir(staging);
-  for (const entry of ["src", "scripts", "test", "docs", "server.ts", "README.md", "CHANGELOG.md", "package.json", "package-lock.json", "pixi.toml", "pixi.lock", "tsconfig.json", ".gitignore"]) {
+  for (const entry of ["src", "scripts", "test", "docs", "README.md", "CHANGELOG.md", "package.json", "package-lock.json", "pixi.toml", "pixi.lock", "tsconfig.json", ".gitignore"]) {
     await cp(join(root, entry), join(staging, entry), { recursive: true });
   }
   await mkdir(destination, { recursive: true });

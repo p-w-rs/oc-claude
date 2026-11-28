@@ -8,7 +8,7 @@ A local provider plugin that uses its **own pinned Claude Code binary** for sign
 
 ## Install
 
-Requires **[OpenCode V2](https://opencode.ai/v2/docs/) 2.0.18 or newer in the 2.x family**, **[Pixi](https://pixi.sh)**, and an account eligible to sign into Claude Code. macOS/Linux on arm64/x64 are supported installation targets; Windows is not supported. Install commands download dependencies and the pinned runtime, so internet access is required. No separate Node, npm, Bun, Python, or Claude Code installation is needed.
+Requires **the current [OpenCode V2](https://opencode.ai/v2/docs/) (2.4.2 or newer in the 2.x family)**, **[Pixi](https://pixi.sh)**, and an account eligible to sign into Claude Code. macOS/Linux on arm64/x64 are supported installation targets; Windows is not supported. Install commands download dependencies and the pinned runtime, so internet access is required. No separate Node, npm, Bun, Python, or Claude Code installation is needed.
 
 ### Quick start
 
@@ -44,7 +44,7 @@ OpenCode reloads changed configuration automatically; use `/reload` if needed. `
 the plugin does not change your default model. Desktop's bundled service and a
 terminal `opencode --version` can be different versions. Check the Desktop version
 in the app. On macOS, the installer detects Desktop's bundled CLI automatically;
-otherwise a supported V2 CLI must be on PATH for preflight.
+otherwise OpenCode 2.4.2 or newer must be on PATH for preflight.
 No separate Node/npm/Claude Code installation is required. After snapshot
 installation, the downloaded source folder can be removed; keep Pixi and the
 managed release directory. Install or update between active tasks because config
@@ -132,13 +132,12 @@ pixi run smoke-bootstrap # clean source archive → Pixi install → real host l
 See [docs/testing.md](docs/testing.md) for live-suite coverage, manual UI prompts, and interpreting failures.
 See [docs/releasing.md](docs/releasing.md) for CI and reproducible release preparation. CI never receives subscription credentials.
 
-Validated locally on macOS arm64 / OpenCode **2.0.18**, with types from `@opencode/plugin` **2.0.26**, and bundled Claude Code **2.1.296** (`claude-agent-sdk` **0.3.296**). Linux x64 has passed the full offline CI gate, including actual bundled-runtime and native OpenCode host tests; live OAuth/inference there is not certified. Intel macOS and Linux arm64 remain declared Pixi targets without verification evidence. Newer V2 hosts use package exports; `server.ts` supports the early V2 directory loader.
+Validated locally on macOS arm64 with OpenCode **2.4.2**, types from `@opencode/plugin` **2.4.2**, and bundled Claude Code **2.1.296** (`claude-agent-sdk` **0.3.296**). CI runs the full offline gate, including actual bundled-runtime and native OpenCode host tests, on Linux x64 and macOS 15 with OpenCode 2.4.2; each GitHub release links its passing run. Live OAuth/inference on Linux is not certified. Intel macOS and Linux arm64 remain declared Pixi targets without verification evidence.
 
 ## Release gates / known limitations
 
 - Recheck browser sign-in and `pixi run smoke-live` on every runtime upgrade. Upstream may change its attribution requirements or otherwise restrict subscription requests. No fallback silently switches to API billing or another account.
-- The live suite verifies editing plus independent shell tests, tool-error recovery, recall/fork isolation, compaction, native MCP, Code Mode, vision, and effort switching. The owner's separate UI tests verified questions, stop/resume, image transcription, and mid-tool steering. This does not certify every subagent, revert, long-context, or future-provider behavior.
-- Permission rejection blocks the command, but OpenCode's shell tool loses rejection feedback inside a generic execution error. The suite records this narrowly identified behavior as `known-host-issue`, **not a pass**; other failures still fail the suite. See [testing notes](docs/testing.md#observed-live-results).
+- The live suite verifies editing plus independent shell tests, tool-error recovery, recall/fork isolation, compaction, permission rejection with feedback, native MCP, Code Mode, vision, and effort switching. The owner's separate UI tests (on an earlier OpenCode release) verified questions, stop/resume, image transcription, and mid-tool steering. This does not certify every subagent, revert, long-context, or future-provider behavior.
 - Requests go through Anthropic's Messages endpoint only: no Bedrock, Vertex, enterprise inference gateway, WebSockets, or Claude remote-session transport.
 - Fresh runtime processes add startup overhead. Managed runtime customizations and runtime/upstream changes need compatibility testing on every upgrade.
 - Source is available publicly; the npm package remains private and is not published. Public visibility does not grant a license: this project is currently `UNLICENSED`. The pinned SDK/native runtime retains its own license. Production dependency auditing is a release gate. Development-only OpenCode SDK advisories are explicitly triaged in [docs/security.md](docs/security.md), not hidden with forced dependency overrides.

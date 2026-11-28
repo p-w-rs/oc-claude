@@ -23,11 +23,9 @@ Each case is bounded by a step limit and deadlines. Results go to `test-results/
 
 ### Observed live results
 
-The first full Sonnet 5.5 run passed the first four cases above. Permission rejection prevented command completion, but feedback-following failed. A focused repeat showed the persisted shell error was `tool.execution: Unable to execute command`, without the rejection feedback. The assistant correctly described an execution error rather than producing the feedback-specific reply. OpenCode's shell-tool implementation wraps execution failures in this generic error; this appears to be a host error-propagation issue, not evidence of the relay dropping feedback. The expanded suite has also passed both MCP paths, effort switching, and vision.
+On OpenCode 2.4.2 (macOS arm64, Sonnet 5.5, November 2026) all nine cases pass, including permission rejection: the rejected command does not run and the model follows the rejection feedback. Every case must pass; no host issue is allowed.
 
-The suite now recognizes **only this specific persisted shell-error shape** as `known-host-issue`, verifies that the command did not complete, and records the feedback failure explicitly. It is not counted as a passing test. Other errors or unexpected permission behavior still fail the suite.
-
-To rerun only that case without repeating the successful live workflows:
+To rerun one case without repeating the others, pass part of its name:
 
 ```sh
 pixi run node scripts/smoke-opencode.mjs --suite --case=permission
@@ -52,7 +50,7 @@ pixi run release-check     # reproducible offline release gates, no real inferen
 pixi run node scripts/soak.mjs --duration-ms=300000 --interval-ms=60000
 ```
 
-The initial five-minute run completed six successful requests, including requests after an explicit credential-refresh test. A separate refresh test observed a changed bearer credential, then successful real inference, after returning one synthetic 401 to the official runtime. Neither test reads credential files. A short soak is **not** proof of natural token expiration or multi-day uptime.
+An earlier release's five-minute run completed six successful requests, including requests after an explicit credential-refresh test. A separate refresh test observed a changed bearer credential, then successful real inference, after returning one synthetic 401 to the official runtime. Neither test reads credential files. A short soak is **not** proof of natural token expiration or multi-day uptime.
 
 ## Useful manual UI tests
 

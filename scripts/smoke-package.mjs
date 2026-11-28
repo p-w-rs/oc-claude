@@ -14,7 +14,7 @@ function run(command, args) {
 }
 try {
   const archive = JSON.parse(run(process.execPath, ["scripts/pack.mjs", directory]))[0];
-  if (!archive.files.some(file => file.path === "server.ts")) throw new Error("Early V2 directory entry missing from archive");
+  if (!archive.files.some(file => file.path === "dist/plugin.js")) throw new Error("Plugin entry (package.json exports) missing from archive");
   if (!archive.files.some(file => file.path === "npm-shrinkwrap.json")) throw new Error("Archive dependency graph is not pinned");
   const installed = join(directory, "installed");
   await mkdir(installed);

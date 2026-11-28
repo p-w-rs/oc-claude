@@ -19,7 +19,6 @@ test("deploy creates independent content-addressed snapshots without mutating th
     await writeFile(join(root, "package-lock.json"), JSON.stringify({ name: pkg.name, version: pkg.version, lockfileVersion: 3, packages: { "": { name: pkg.name, version: pkg.version } } }));
     await writeFile(join(root, "dist", "runtime.js"), "export const runtimePath=()=>process.execPath;\n");
     await writeFile(join(root, "dist", "plugin.js"), "export default {id:'original'};\n");
-    await writeFile(join(root, "server.ts"), "export {default} from './dist/plugin.js';\n");
     await writeFile(join(root, "README.md"), "Deployment fixture\n");
     await writeFile(join(root, "CHANGELOG.md"), "Deployment changes\n");
     await writeFile(join(root, "docs", "test.md"), "Fixture\n");

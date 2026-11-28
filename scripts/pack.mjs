@@ -9,7 +9,7 @@ const destination = resolve(process.argv[2] || root);
 const staging = await mkdtemp(join(tmpdir(), "open-claude-pack-"));
 try {
   await mkdir(destination, { recursive: true });
-  for (const entry of ["package.json", "server.ts", "README.md", "CHANGELOG.md", "dist", "docs"]) await cp(join(root, entry), join(staging, entry), { recursive: true });
+  for (const entry of ["package.json", "README.md", "CHANGELOG.md", "dist", "docs"]) await cp(join(root, entry), join(staging, entry), { recursive: true });
   // Unlike package-lock.json, npm-shrinkwrap.json is honored inside a package
   // archive. Keep the full tested graph pinned without creating a competing
   // development lockfile in the working directory.

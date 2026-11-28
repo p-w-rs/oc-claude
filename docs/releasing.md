@@ -15,4 +15,4 @@ The checksum detects corruption but is not a publisher signature. Source archive
 
 ## CI
 
-`.github/workflows/ci.yml` uses SHA-pinned actions, Pixi 0.81.0, the locked Node/npm graph and OpenCode V2 2.0.18. It runs the full offline gate on Linux and macOS with read-only repository permissions, then uploads source/evidence artifacts. It does not exercise real OAuth or live inference. The production audit is network-dependent and may detect advisories published after a previous successful release.
+`.github/workflows/ci.yml` uses SHA-pinned actions, Pixi 0.81.0, the locked Node/npm graph and OpenCode V2 2.4.2. It runs the full offline gate on Linux and macOS with read-only repository permissions, then uploads source/evidence artifacts. It does not exercise real OAuth or live inference. The production audit is network-dependent and may detect advisories published after a previous successful release.
