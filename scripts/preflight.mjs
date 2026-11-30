@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 /** The OpenCode release this version was built and tested against; older releases are not supported. */
-const MINIMUM = [2, 4, 2];
+const MINIMUM = [2, 4, 3];
 const compare = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
 
 export function checkHost({ platform = process.platform, arch = process.arch, run = spawnSync, candidates } = {}) {

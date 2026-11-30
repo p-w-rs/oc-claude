@@ -12,7 +12,7 @@ pixi run doctor
 
 | Symptom | Action |
 | --- | --- |
-| OpenCode missing, V1, or an older V2 release detected | Install or update to the current [OpenCode V2](https://opencode.ai/v2/docs/), ensure `opencode --version` reports 2.4.2 or newer in the 2.x family, then retry. Installation checks this before editing configuration. |
+| OpenCode missing, V1, or an older V2 release detected | Install or update to the current [OpenCode V2](https://opencode.ai/v2/docs/), ensure `opencode --version` reports 2.4.3 or newer in the 2.x family, then retry. Installation checks this before editing configuration. |
 | Provider not visible | Use `/reload`, then `/models`. Check that the global `plugins` array contains the snapshot printed by the installer. Do not add a manual provider definition. Project config may override global settings. |
 | Signed out / authentication failure | `/connect` → OpenClaude, and sign in. Ordinary `~/.claude` credentials are intentionally not used. Terminal fallback: `pixi run login`. |
 | Abandoned browser login | `/claude-login-cancel`, then reconnect. |

@@ -1,5 +1,17 @@
 # Changes
 
+## 1.0.3 — OpenCode 2.4.3
+
+- Requires the current OpenCode V2 (2.4.3 or newer); on older releases installation stops before changing any configuration.
+- Built against `@opencode/plugin` 2.4.3; the plugin's runtime code is unchanged. CI tests against OpenCode 2.4.3.
+- Release gates re-run on macOS arm64 with OpenCode 2.4.3: offline release check (56 tests, real host round trip, three stream faults, production archive, install and rollback, clean source bootstrap, 0 production advisories) and live suite (9 passed, 0 failed).
+
+## 1.0.2 — sign-in in a file, never the macOS keychain
+
+- The bundled Claude Code keeps its sign-in in `.credentials.json` (mode 0600) in open-claude's own data folder (`${XDG_DATA_HOME:-~/.local/share}/open-claude/claude`), the same on macOS and Linux. On macOS a small stand-in for the `security` tool comes first on the bundled runtime's PATH (only there), so every keychain call fails and Claude Code uses its own file.
+- A sign-in an older version left in the keychain is moved into the file once and then deleted from the keychain. Other Claude Code items are not touched; no new sign-in is needed.
+- 56 tests and all offline release checks.
+
 ## 1.0.1 — current OpenCode only
 
 - Requires the current OpenCode V2 (2.4.2 or newer); on older releases installation stops before changing any configuration. Older OpenCode releases are no longer supported.

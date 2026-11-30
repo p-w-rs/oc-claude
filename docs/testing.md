@@ -23,7 +23,7 @@ Each case is bounded by a step limit and deadlines. Results go to `test-results/
 
 ### Observed live results
 
-On OpenCode 2.4.2 (macOS arm64, Sonnet 5.5, November 2026) all nine cases pass, including permission rejection: the rejected command does not run and the model follows the rejection feedback. Every case must pass; no host issue is allowed.
+On OpenCode 2.4.3 (macOS arm64, Sonnet 5.5, 30 November 2026) all nine cases pass, including permission rejection: the rejected command does not run and the model follows the rejection feedback. Every case must pass; no host issue is allowed.
 
 To rerun one case without repeating the others, pass part of its name:
 

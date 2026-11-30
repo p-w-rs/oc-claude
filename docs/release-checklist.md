@@ -1,4 +1,4 @@
-# Release checklist (1.0.1)
+# Release checklist (1.0.3)
 
 The target is a reliable public candidate with honest support boundaries, not a claim of universal compatibility. Do not mark a gate passed solely because a model says it worked. Missing hardware and long-duration coverage are disclosed limitations, not blockers for this candidate.
 
@@ -23,13 +23,17 @@ The target is a reliable public candidate with honest support boundaries, not a 
 - `pixi run release-check`: type checking, offline unit/integration tests, native host round trip, truncated/stalled/disconnected stream failures, production-only archive, independent snapshot/update/rollback, clean source-download bootstrap through Pixi, and production audit.
 - `test/concurrency.test.ts`: 24 isolated requests, capacity accounting during body upload, bounded upstream production with a paused consumer, and upstream cancellation on disconnect.
 - `pixi run test-live`: independently observed tools/files/tests, recall/forks, compaction, permission rejection with feedback, both MCP paths, effort switching, and vision. Every case must pass.
-- `pixi run smoke-refresh` (last run for 1.0.0; the runtime code is unchanged since): one injected 401, two attempts, changed credential, then successful real inference. No credential files inspected or copied.
+- `pixi run smoke-refresh` (last run for 1.0.0; 1.0.2 moved the sign-in from the macOS keychain into a file, and this check has not been re-run since): one injected 401, two attempts, changed credential, then successful real inference. No credential files inspected or copied.
 - Five-minute soak (1.0.0): six successful real requests, including requests following the explicit refresh test.
 - `pixi run doctor`: runtime matches SDK pin and isolated store is signed in.
 
-Verified local environment: macOS arm64, OpenCode 2.4.2 (host and plugin types), Node 24, SDK 0.3.296 / Claude Code 2.1.296. Test reports are local under `test-results/` and are not package contents.
+Verified local environment: macOS arm64, OpenCode 2.4.3 (host and plugin types), Node 24, SDK 0.3.296 / Claude Code 2.1.296. Test reports are local under `test-results/` and are not package contents.
 
-CI: the full offline gate runs on Linux x64 (ubuntu-24.04) and macOS 15 with OpenCode 2.4.2; the passing run for each release is linked from its GitHub release. Linux live-account OAuth/inference remains unverified.
+CI: the full offline gate runs on Linux x64 (ubuntu-24.04) and macOS 15 with OpenCode 2.4.3; the passing run for each release is linked from its GitHub release. Linux live-account OAuth/inference remains unverified.
+
+**Release decision (1.0.3, 2026-11-30):** requires the current OpenCode (2.4.3 or newer); built against `@opencode/plugin` 2.4.3, runtime code unchanged from 1.0.2. Released after `pixi run release-check` (all offline gates, clean bootstrap, 0 production advisories) and `pixi run test-live` (9 passed, 0 failed) on macOS arm64 with OpenCode 2.4.3, and, before tagging, the CI offline gate on Linux x64 and macOS 15 with OpenCode 2.4.3 (linked from the GitHub release). `smoke-refresh` and the soak were not re-run.
+
+**Release decision (1.0.2, 2026-11-28):** the bundled runtime's sign-in moved from the macOS keychain into `.credentials.json` (mode 0600) in open-claude's own data folder. Released after the offline tests (56, including the real bundled Claude Code reading its sign-in from the file and creating no keychain item, and the one-time move from the keychain), all offline release checks, and the CI offline gate on Linux x64 and macOS 15. The live suite, `smoke-refresh` and the soak are not recorded for 1.0.2.
 
 **Release decision (1.0.1, 2026-11-28):** requires the current OpenCode (2.4.2 or newer). Released after `pixi run release-check` (all offline gates, clean bootstrap, 0 production advisories) and `pixi run test-live` (9 passed, 0 failed) on macOS arm64 with OpenCode 2.4.2, and the CI offline gate on Linux x64 and macOS 15. The runtime code is unchanged from 1.0.0, so `smoke-refresh` and the soak were not repeated.
 
