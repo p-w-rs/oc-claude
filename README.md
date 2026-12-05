@@ -8,7 +8,7 @@ A local provider plugin that uses its **own pinned Claude Code binary** for sign
 
 ## Install
 
-Requires **the current [OpenCode V2](https://opencode.ai/v2/docs/) (2.4.3 or newer in the 2.x family)**, **[Pixi](https://pixi.sh)**, and an account eligible to sign into Claude Code. macOS/Linux on arm64/x64 are supported installation targets; Windows is not supported. Install commands download dependencies and the pinned runtime, so internet access is required. No separate Node, npm, Bun, Python, or Claude Code installation is needed.
+Requires **the current [OpenCode V2](https://opencode.ai/v2/docs/) (2.4.5 or newer in the 2.x family)**, **[Pixi](https://pixi.sh)**, and an account eligible to sign into Claude Code. macOS/Linux on arm64/x64 are supported installation targets; Windows is not supported. Install commands download dependencies and the pinned runtime, so internet access is required. No separate Node, npm, Bun, Python, or Claude Code installation is needed.
 
 ### Quick start
 
@@ -44,7 +44,7 @@ OpenCode reloads changed configuration automatically; use `/reload` if needed. `
 the plugin does not change your default model. Desktop's bundled service and a
 terminal `opencode --version` can be different versions. Check the Desktop version
 in the app. On macOS, the installer detects Desktop's bundled CLI automatically;
-otherwise OpenCode 2.4.3 or newer must be on PATH for preflight.
+otherwise OpenCode 2.4.5 or newer must be on PATH for preflight.
 No separate Node/npm/Claude Code installation is required. After snapshot
 installation, the downloaded source folder can be removed; keep Pixi and the
 managed release directory. Install or update between active tasks because config
@@ -134,7 +134,7 @@ pixi run smoke-bootstrap # clean source archive → Pixi install → real host l
 See [docs/testing.md](docs/testing.md) for live-suite coverage, manual UI prompts, and interpreting failures.
 See [docs/releasing.md](docs/releasing.md) for CI and reproducible release preparation. CI never receives subscription credentials.
 
-Validated locally on macOS arm64 with OpenCode **2.4.3**, types from `@opencode/plugin` **2.4.3**, and bundled Claude Code **2.1.296** (`claude-agent-sdk` **0.3.296**). CI runs the full offline gate, including actual bundled-runtime and native OpenCode host tests, on Linux x64 and macOS 15 with OpenCode 2.4.3; each GitHub release links its passing run. Live OAuth/inference on Linux is not certified. Intel macOS and Linux arm64 remain declared Pixi targets without verification evidence.
+Validated locally on macOS arm64 with OpenCode **2.4.5**, types from `@opencode/plugin` **2.4.5**, and bundled Claude Code **2.1.296** (`claude-agent-sdk` **0.3.296**). CI runs the full offline gate, including actual bundled-runtime and native OpenCode host tests, on Linux x64 and macOS 15 with OpenCode 2.4.5; each GitHub release links its passing run. Live OAuth/inference on Linux is not certified. Intel macOS and Linux arm64 remain declared Pixi targets without verification evidence.
 
 ## Release gates / known limitations
 

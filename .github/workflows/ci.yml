@@ -34,7 +34,7 @@ jobs:
       - name: Install pinned OpenCode V2 test host
         shell: bash
         run: |
-          pixi run --locked npm install --prefix "$RUNNER_TEMP/opencode-host" --no-audit --no-fund @opencode/cli@2.4.3
+          pixi run --locked npm install --prefix "$RUNNER_TEMP/opencode-host" --no-audit --no-fund @opencode/cli@2.4.5
           echo "$RUNNER_TEMP/opencode-host/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Run offline release gates (no subscription credentials)
         run: pixi run --locked release-check

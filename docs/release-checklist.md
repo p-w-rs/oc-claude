@@ -27,9 +27,11 @@ The target is a reliable public candidate with honest support boundaries, not a 
 - Five-minute soak (1.0.0): six successful real requests, including requests following the explicit refresh test.
 - `pixi run doctor`: runtime matches SDK pin and isolated store is signed in.
 
-Verified local environment: macOS arm64, OpenCode 2.4.3 (host and plugin types), Node 24, SDK 0.3.296 / Claude Code 2.1.296. Test reports are local under `test-results/` and are not package contents.
+Verified local environment: macOS arm64, OpenCode 2.4.5 (host and plugin types), Node 24, SDK 0.3.296 / Claude Code 2.1.296. Test reports are local under `test-results/` and are not package contents.
 
-CI: the full offline gate runs on Linux x64 (ubuntu-24.04) and macOS 15 with OpenCode 2.4.3; the passing run for each release is linked from its GitHub release. Linux live-account OAuth/inference remains unverified.
+CI: the full offline gate runs on Linux x64 (ubuntu-24.04) and macOS 15 with OpenCode 2.4.5; the passing run for each release is linked from its GitHub release. Linux live-account OAuth/inference remains unverified.
+
+**Release decision (1.0.4, 2026-12-05):** requires the current OpenCode (2.4.5 or newer); built against `@opencode/plugin` 2.4.5, runtime code unchanged from 1.0.3; the agent SDK's MCP client uses `cross-spawn` 7.1.2 through an npm override (three Windows-only advisories of 1–4 December 2026 made the production audit fail). Released after `pixi run release-check` (all offline gates, clean bootstrap, 0 production advisories) and `pixi run test-live` (9 passed, 0 failed) on macOS arm64 with OpenCode 2.4.5, and, before tagging, the CI offline gate on Linux x64 and macOS 15 with OpenCode 2.4.5 (linked from the GitHub release). `smoke-refresh` and the soak were not re-run.
 
 **Release decision (1.0.3, 2026-11-30):** requires the current OpenCode (2.4.3 or newer); built against `@opencode/plugin` 2.4.3, runtime code unchanged from 1.0.2. Released after `pixi run release-check` (all offline gates, clean bootstrap, 0 production advisories) and `pixi run test-live` (9 passed, 0 failed) on macOS arm64 with OpenCode 2.4.3, and, before tagging, the CI offline gate on Linux x64 and macOS 15 with OpenCode 2.4.3 (linked from the GitHub release). `smoke-refresh` and the soak were not re-run.
 

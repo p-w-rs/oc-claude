@@ -1,5 +1,12 @@
 # Changes
 
+## 1.0.4 — OpenCode 2.4.5
+
+- Requires the current OpenCode V2 (2.4.5 or newer); on older releases installation stops before changing any configuration.
+- Built against `@opencode/plugin` 2.4.5; the plugin's runtime code is unchanged. CI tests against OpenCode 2.4.5.
+- The Claude agent SDK's MCP client now uses `cross-spawn` 7.1.2 (was 7.0.6) through an npm override, because three advisories published on 1–4 December 2026 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f) made the production audit fail. They affect only Windows, which this plugin does not support; on macOS and Linux the changed code does not run.
+- Release gates re-run on macOS arm64 with OpenCode 2.4.5: offline release check (56 tests, real host round trip, three stream faults, production archive, install and rollback, clean source bootstrap, 0 production advisories) and live suite (9 passed, 0 failed).
+
 ## 1.0.3 — OpenCode 2.4.3
 
 - Requires the current OpenCode V2 (2.4.3 or newer); on older releases installation stops before changing any configuration.
