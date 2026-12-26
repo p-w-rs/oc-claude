@@ -18,6 +18,24 @@ export async function verifyRelease(target) {
   return manifest;
 }
 
+/**
+ * Removes old release snapshots (each has its own bundled runtime, 300-400 MB): keeps the given ones and the newest
+ * `keep`. Only directories with this plugin's release manifest are touched.
+ */
+export async function prune(active, keep = 3) {
+  const directory = releaseDirectory();
+  const snapshots = [];
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
+    const path = join(directory, entry.name);
+    try { snapshots.push({ path, installed: (await stat(join(path, ".open-claude-release.json"))).mtimeMs }); } catch { /* not a release */ }
+  }
+  snapshots.sort((a, b) => b.installed - a.installed);
+  const removed = snapshots.filter(({ path }, index) => index >= keep && !active.includes(path)).map(({ path }) => path);
+  for (const path of removed) await rm(path, { recursive: true, force: true });
+  return removed;
+}
+
 async function files(root, directory = "dist") {
   const result = [];
   for (const entry of (await readdir(join(root, directory))).sort()) {

@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, rm, readdir } from "node:fs/promis
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 // @ts-ignore: bootstrap/deployment stays runnable without TypeScript tooling.
-import { deploy, verifyRelease } from "../scripts/deploy.mjs";
+import { deploy, prune, verifyRelease } from "../scripts/deploy.mjs";
 
 test("deploy creates independent content-addressed snapshots without mutating the prior release", async () => {
   const directory = await mkdtemp(join(tmpdir(), "open-claude-deploy-"));
@@ -31,6 +31,12 @@ test("deploy creates independent content-addressed snapshots without mutating th
     assert.match(await readFile(join(first, "dist", "plugin.js"), "utf8"), /original/);
     assert.match(await readFile(join(second, "dist", "plugin.js"), "utf8"), /updated/);
     await verifyRelease(first);
+    await verifyRelease(second);
+    const releases = join(directory, "data", "open-claude", "releases");
+    await mkdir(join(releases, "not-a-release"));
+    assert.deepEqual(await prune([first, second], 0), [], "releases in use stay");
+    assert.deepEqual(await prune([second], 1), [first], "an old release goes");
+    assert.ok((await readdir(releases)).includes("not-a-release"), "other folders are never touched");
     await verifyRelease(second);
     await writeFile(join(second, "dist", "plugin.js"), "tampered");
     await assert.rejects(verifyRelease(second), /modified/);

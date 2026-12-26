@@ -3,7 +3,7 @@ import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, modify, applyEdits } from "jsonc-parser";
-import { deploy, releaseDirectory, verifyRelease } from "./deploy.mjs";
+import { deploy, prune, releaseDirectory, verifyRelease } from "./deploy.mjs";
 import { checkHost } from "./preflight.mjs";
 
 // Local directory plugins are idiomatic V2. Activate a verified snapshot without
@@ -94,6 +94,12 @@ try {
     const temporary = `${statePath}.${process.pid}.tmp`;
     await writeFile(temporary, JSON.stringify({ current: target, previous: state.current }, null, 2) + "\n", { mode: 0o600 });
     await rename(temporary, statePath);
+  }
+  // Never delete a snapshot while nothing says which ones are in use (development link, uninstall).
+  if (!dev && !uninstall) {
+    const { current, previous } = JSON.parse(await readFile(statePath, "utf8"));
+    const removed = await prune([target, current, previous]);
+    if (removed.length) console.log(`Removed ${removed.length} old release snapshot(s).`);
   }
   if (uninstall) {
     console.log(`OpenClaude ${installed ? "already absent" : "removed"} from ${path}`);

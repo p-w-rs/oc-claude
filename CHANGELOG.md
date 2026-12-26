@@ -1,5 +1,10 @@
 # Changes
 
+## 1.0.7 — old releases are removed
+
+- Installing removes old release snapshots and keeps the active one, the previous one (for rollback) and the newest three. Each has its own Claude Code (300–400 MB), and until now none was ever removed.
+- The plugin's runtime code is unchanged.
+
 ## 1.0.6 — OpenCode 2.6.7, Claude Opus 5.6 and Sonnet 5.6
 
 - Requires the current OpenCode V2 (2.6.7 or newer); on older releases installation stops before changing any configuration. The check also finds the CLI in the current Desktop app's folder.
