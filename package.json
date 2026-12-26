@@ -1,6 +1,6 @@
 {
   "name": "opencode-open-claude",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
@@ -32,11 +32,11 @@
     "test": "node --import tsx --test --test-timeout=60000 test/*.test.ts"
   },
   "dependencies": {
-    "@anthropic-ai/claude-agent-sdk": "0.3.296",
+    "@anthropic-ai/claude-agent-sdk": "0.3.358",
     "jsonc-parser": "3.3.1"
   },
   "devDependencies": {
-    "@opencode/plugin": "2.5.1",
+    "@opencode/plugin": "2.6.7",
     "@types/node": "^24.0.0",
     "tsx": "^4.20.0",
     "typescript": "~5.9.3"

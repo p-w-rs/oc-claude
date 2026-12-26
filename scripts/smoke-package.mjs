@@ -22,7 +22,7 @@ try {
   const plugin = join(installed, "node_modules", "opencode-open-claude");
   const runtime = await import(pathToFileURL(join(plugin, "dist/runtime.js")));
   const version = run(runtime.runtimePath(), ["--version"]).trim();
-  if (!version.includes("2.1.296")) throw new Error("Unexpected bundled version");
+  if (!version.includes("2.1.358")) throw new Error("Unexpected bundled version");
   console.log(`Installed archive has its own runtime: ${version}`);
   console.log(run(process.execPath, ["scripts/smoke-opencode.mjs", "--plugin", plugin]).trim());
   console.log("PASS: production-only package install, bundled runtime resolution, and real V2 host loading.");

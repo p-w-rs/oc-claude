@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 /** The OpenCode release this version was built and tested against; older releases are not supported. */
-const MINIMUM = [2, 5, 1];
+const MINIMUM = [2, 6, 7];
 const compare = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
 
 export function checkHost({ platform = process.platform, arch = process.arch, run = spawnSync, candidates } = {}) {
@@ -14,9 +14,12 @@ export function checkHost({ platform = process.platform, arch = process.arch, ru
   if (!candidates) {
     candidates = ["opencode"];
     if (platform === "darwin") {
-      const desktop = join(homedir(), "Library/Application Support/ai.opencode.desktop/cli");
-      try { candidates.unshift(...readdirSync(desktop).sort().reverse().map(name => join(desktop, name, "opencode-cli"))); }
-      catch (error) { if (error.code !== "ENOENT") throw error; }
+      // The current Desktop app's folder, then the one earlier Desktop versions used.
+      for (const app of ["ai.opencode.desktop", "rune-opencode.stable"]) {
+        const desktop = join(homedir(), "Library/Application Support", app, "cli");
+        try { candidates.unshift(...readdirSync(desktop).sort().reverse().map(name => join(desktop, name, "opencode-cli"))); }
+        catch (error) { if (error.code !== "ENOENT") throw error; }
+      }
     }
   }
   let found;

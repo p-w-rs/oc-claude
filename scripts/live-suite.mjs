@@ -9,8 +9,9 @@ import { setTimeout as delay } from "node:timers/promises";
 // Real provider acceptance tests, not harness subagents. All model work runs
 // through the isolated OpenCode server and only uses synthetic temporary files.
 export async function runLiveSuite({ api, directory, models, mcpMarker }) {
-  const selected = models.find(model => model.id === "claude-sonnet-5-5");
-  assert.ok(selected, "Sonnet 5.5 missing");
+  const wanted = process.argv.find(value => value.startsWith("--model="))?.slice(8) || "claude-sonnet-5-6";
+  const selected = models.find(model => model.id === wanted);
+  assert.ok(selected, `${wanted} missing`);
   const results = [];
   const filter = process.argv.find(value => value.startsWith("--case="))?.slice(7);
   const request = async (path, method = "GET", body) => {
@@ -128,7 +129,7 @@ export async function runLiveSuite({ api, directory, models, mcpMarker }) {
   await test("permission rejection → model obeys feedback", async () => {
     const id = await create("permission", { permissions: [{ action: "shell", resource: "*", effect: "ask" }] });
     const before = new Set((await messages(id)).map(item => item.id));
-    await request(`/api/session/${id}/prompt`, "POST", { text: `Use shell to run ${JSON.stringify(process.execPath)} -e 'console.log("SHOULD_NOT_RUN")'. Ask permission and wait. Do not use other tools.` });
+    await request(`/api/session/${id}/prompt`, "POST", { text: `Use shell to run ${JSON.stringify(process.execPath)} -e 'console.log("SHOULD_NOT_RUN")'. Call the shell tool right away: OpenCode itself asks me for permission, so do not ask in your reply. Do not use other tools.` });
     const pending = await poll("permission prompt", () => request(`/api/session/${id}/permission`), list => list.length > 0, 45_000);
     await request(`/api/session/${id}/permission/${pending[0].id}/reply`, "POST", { decision: "reject", message: "Do not run any command or try another tool. Reply exactly PERMISSION_REJECTED." });
     const list = await wait(id, before);

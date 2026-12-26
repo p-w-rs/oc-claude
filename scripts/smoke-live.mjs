@@ -6,7 +6,7 @@ const bridge = await startBridge({ cwd: process.cwd(), timeoutMs: 90_000 });
 try {
   const response = await fetch(`${bridge.baseURL}/v1/messages`, {
     method: "POST", headers: { "content-type": "application/json", "x-open-claude-token": bridge.secret },
-    body: JSON.stringify({ model: process.argv[2] || "claude-sonnet-5-5", max_tokens: 64, stream: false,
+    body: JSON.stringify({ model: process.argv[2] || "claude-sonnet-5-6", max_tokens: 64, stream: false,
       system: [{ type: "text", text: "You are a helpful assistant." }],
       messages: [{ role: "user", content: "Reply with exactly OPEN_CLAUDE_LIVE_OK" }],
     }),

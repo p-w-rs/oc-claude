@@ -104,7 +104,7 @@ try {
     const { runLiveSuite } = await import("./live-suite.mjs");
     await runLiveSuite({ api, directory, models, mcpMarker });
   } else if (offline || live) {
-    const model = models.find(model => model.id === (live ? "claude-sonnet-5-5" : "claude-sonnet-4-6")) || models[0];
+    const model = models.find(model => model.id === (live ? "claude-sonnet-5-6" : "claude-sonnet-4-6")) || models[0];
     const created = await api("/api/session", "POST", { location: { directory }, title: live ? "Live acceptance" : "Offline acceptance", model: { providerID: "open-claude", id: model.id } });
     const id = created.json.data?.id;
     if (!id) throw new Error(`Could not create session: ${JSON.stringify(created.json)}`);

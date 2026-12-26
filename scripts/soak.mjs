@@ -20,7 +20,7 @@ try {
     const tick = Date.now();
     const response = await fetch(`${bridge.baseURL}/v1/messages`, {
       method: "POST", headers: { "x-open-claude-token": bridge.secret, "content-type": "application/json" },
-      body: JSON.stringify({ model: "claude-sonnet-5-5", max_tokens: 32, stream: false,
+      body: JSON.stringify({ model: "claude-sonnet-5-6", max_tokens: 32, stream: false,
         system: [{ type: "text", text: "You are a helpful assistant." }], messages: [{ role: "user", content: "Reply with exactly SOAK_OK" }] }),
       signal: AbortSignal.any([controller.signal, AbortSignal.timeout(90_000)]),
     });

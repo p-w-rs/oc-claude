@@ -1,5 +1,17 @@
 # Changes
 
+## 1.0.6 — OpenCode 2.6.7, Claude Opus 5.6 and Sonnet 5.6
+
+- Requires the current OpenCode V2 (2.6.7 or newer); on older releases installation stops before changing any configuration. The check also finds the CLI in the current Desktop app's folder.
+- Bundled Claude Code 2.1.358 (`claude-agent-sdk` 0.3.358). Built against `@opencode/plugin` 2.6.7; the plugin's runtime code is unchanged.
+- Claude Opus 5.6 and Sonnet 5.6 come from OpenCode's own model catalog, with its effort levels (low to max). The live tests now use Sonnet 5.6; `--model=<id>` picks another model.
+- `hono` 4.13.28 in the lock file (GHSA-fchq-xxfc-3c5m, low; it affects AWS Lambda adapters, which this plugin does not use).
+- Live suite on macOS arm64: 9 passed, 0 failed with Sonnet 5.6 and with Opus 5.6. The permission case's prompt was reworded, because the 5.6 models took "ask permission" as asking in the chat.
+
+## 1.0.5 — OpenCode 2.5.1
+
+- Requires the current OpenCode V2 (2.5.1 or newer). Built against `@opencode/plugin` 2.5.1; the plugin's runtime code is unchanged.
+
 ## 1.0.4 — OpenCode 2.4.5
 
 - Requires the current OpenCode V2 (2.4.5 or newer); on older releases installation stops before changing any configuration.
